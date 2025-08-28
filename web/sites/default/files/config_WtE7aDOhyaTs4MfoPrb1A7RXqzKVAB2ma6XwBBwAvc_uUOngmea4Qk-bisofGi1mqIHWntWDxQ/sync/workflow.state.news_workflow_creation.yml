@@ -1,0 +1,12 @@
+uuid: 13ef41d7-1830-482d-bc38-c57e925995c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - workflow.workflow.news_workflow
+id: news_workflow_creation
+label: Creation
+module: workflow
+wid: news_workflow
+weight: -50
+sysid: 1

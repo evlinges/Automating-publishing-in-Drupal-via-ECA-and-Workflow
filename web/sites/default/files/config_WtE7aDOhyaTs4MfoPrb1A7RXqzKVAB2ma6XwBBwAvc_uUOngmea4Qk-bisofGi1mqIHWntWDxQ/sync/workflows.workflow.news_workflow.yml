@@ -1,0 +1,48 @@
+uuid: ca711986-5aff-4451-be3e-e01cf8124a5b
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.focal_point
+    - node.type.news
+  module:
+    - content_moderation
+id: news_workflow
+label: 'News Workflow'
+type: content_moderation
+type_settings:
+  states:
+    draft:
+      label: Draft
+      weight: 0
+      published: false
+      default_revision: false
+    published:
+      label: Published
+      weight: 1
+      published: true
+      default_revision: true
+    reviewed:
+      label: Reviewed
+      weight: 2
+      published: false
+      default_revision: false
+  transitions:
+    draft_reviewed:
+      label: 'Draft → Reviewed'
+      from:
+        - draft
+      to: reviewed
+      weight: 2
+    reviewed_published:
+      label: 'Reviewed → Published'
+      from:
+        - reviewed
+      to: published
+      weight: 3
+  entity_types:
+    crop:
+      - focal_point
+    node:
+      - news
+  default_moderation_state: draft

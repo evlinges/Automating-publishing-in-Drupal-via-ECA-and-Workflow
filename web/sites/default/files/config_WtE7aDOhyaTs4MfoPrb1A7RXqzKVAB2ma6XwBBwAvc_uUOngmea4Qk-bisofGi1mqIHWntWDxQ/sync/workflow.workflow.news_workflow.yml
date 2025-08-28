@@ -1,0 +1,16 @@
+uuid: e83f1871-9a1b-43e9-a6d2-e3762b4a4414
+langcode: en
+status: true
+dependencies: {  }
+id: news_workflow
+label: 'News Workflow'
+module: workflow
+options:
+  name_as_title: 1
+  fieldset: 1
+  options: select
+  schedule_enable: true
+  schedule_timezone: 1
+  always_update_entity: 0
+  comment_log_node: 1
+  watchdog_log: 1

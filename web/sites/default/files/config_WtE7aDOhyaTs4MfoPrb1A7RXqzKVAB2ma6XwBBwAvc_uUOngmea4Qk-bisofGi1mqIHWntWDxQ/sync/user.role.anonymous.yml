@@ -1,0 +1,22 @@
+uuid: b9eda3a1-08d6-440a-8dcb-155fc0572175
+langcode: en
+status: true
+dependencies:
+  config:
+    - workflow.workflow.news_workflow
+  module:
+    - klaro
+    - media
+    - system
+    - workflow
+_core:
+  default_config_hash: j5zLMOdJBqC0bMvSdth5UebkprJB8g_2FXHqhfpJzow
+id: anonymous
+label: 'Anonymous user'
+weight: 0
+is_admin: false
+permissions:
+  - 'access content'
+  - 'create news_workflow workflow_transition'
+  - 'use klaro'
+  - 'view media'

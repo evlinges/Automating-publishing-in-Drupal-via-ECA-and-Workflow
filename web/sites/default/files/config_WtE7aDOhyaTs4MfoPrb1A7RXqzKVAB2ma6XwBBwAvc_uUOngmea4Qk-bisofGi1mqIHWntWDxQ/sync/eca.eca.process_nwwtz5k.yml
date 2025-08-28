@@ -1,0 +1,81 @@
+uuid: d878323c-1354-4028-a6c8-1bb70b94c3dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.news
+  module:
+    - eca_content
+    - eca_queue
+id: process_nwwtz5k
+modeller: bpmn_io
+label: noname
+version: ''
+weight: 0
+events:
+  Event_1k05ufm:
+    plugin: 'content_entity:update'
+    label: 'Update content entity'
+    configuration:
+      type: 'node news'
+    successors:
+      -
+        id: Gateway_18xdmo4
+        condition: ''
+conditions: {  }
+gateways:
+  Gateway_18xdmo4:
+    type: 0
+    successors:
+      -
+        id: Activity_0wnr6cr
+        condition: ''
+actions:
+  Activity_0wnr6cr:
+    plugin: eca_get_field_value
+    label: 'Entity: get field value'
+    configuration:
+      field_name: moderation_state
+      token_name: current_state
+      object: entity
+    successors:
+      -
+        id: Activity_1qi96dp
+        condition: ''
+  Activity_1qi96dp:
+    plugin: eca_diff_entity
+    label: 'Entity: compare'
+    configuration:
+      return_values: false
+      token_name: changed_fields
+      compare_token_name: original_entity
+      exclude_fields:
+        - changed_fields
+        - revision_timestamp
+        - revision_uid
+      include_fields:
+        - moderation_state
+      object: entity
+    successors:
+      -
+        id: Activity_02dsuwj
+        condition: ''
+  Activity_1erbpvg:
+    plugin: eca_save_entity
+    label: 'Entity: save'
+    configuration:
+      object: entity
+    successors: {  }
+  Activity_02dsuwj:
+    plugin: eca_enqueue_task_delayed
+    label: 'Enqueue a task with a delay'
+    configuration:
+      delay_value: '5'
+      delay_unit: '1'
+      task_name: state_transition_delay
+      task_value: ''
+      tokens: 'from_state,to_state,session_user,entity,event'
+    successors:
+      -
+        id: Activity_1erbpvg
+        condition: ''

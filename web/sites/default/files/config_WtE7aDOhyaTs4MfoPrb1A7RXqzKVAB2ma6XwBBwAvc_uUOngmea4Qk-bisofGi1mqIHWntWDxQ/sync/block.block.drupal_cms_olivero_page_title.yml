@@ -1,0 +1,29 @@
+uuid: 7faa50af-1b68-4664-9d97-28d75f0490db
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+  theme:
+    - drupal_cms_olivero
+_core:
+  default_config_hash: dY7_Wihz9ohfBPKP554_brUfc9nPaecShShmC_VTGRM
+id: drupal_cms_olivero_page_title
+theme: drupal_cms_olivero
+region: content_above
+weight: -5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      news: news

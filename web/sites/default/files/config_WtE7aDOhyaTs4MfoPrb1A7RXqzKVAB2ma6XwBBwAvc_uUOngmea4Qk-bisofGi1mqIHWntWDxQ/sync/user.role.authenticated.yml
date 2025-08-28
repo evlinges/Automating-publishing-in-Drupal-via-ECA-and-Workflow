@@ -1,0 +1,35 @@
+uuid: 9920ca0b-1f83-46cb-bf49-4a48abb06e57
+langcode: en
+status: true
+dependencies:
+  config:
+    - dashboard.dashboard.welcome
+    - workflow.workflow.news_workflow
+  module:
+    - captcha
+    - coffee
+    - dashboard
+    - file
+    - honeypot
+    - klaro
+    - media
+    - node
+    - system
+    - workflow
+_core:
+  default_config_hash: dJ0L2DNSj5q6XVZAGsuVDpJTh5UeYkIPwKrUOOpr8YI
+id: authenticated
+label: 'Authenticated user'
+weight: 1
+is_admin: false
+permissions:
+  - 'access coffee'
+  - 'access content'
+  - 'bypass honeypot protection'
+  - 'create news_workflow workflow_transition'
+  - 'delete own files'
+  - 'skip CAPTCHA'
+  - 'use klaro'
+  - 'view media'
+  - 'view own unpublished content'
+  - 'view welcome dashboard'

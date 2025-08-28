@@ -1,0 +1,21 @@
+id: auto_publish_news
+label: 'Auto publish News'
+description: 'Automatically publishes News 2 days after status changes to Reviewed'
+enabled: true
+events:
+  - id: news_reviewed_event
+    event_type: entity_moderation_state_change
+    entity_type: node
+    bundle: news
+    from_state: any
+    to_state: reviewed
+conditions:
+  - id: wait_2_days
+    condition_type: wait
+    configuration:
+      delay: 2m
+actions:
+  - id: set_published
+    action_type: set_moderation_state
+    configuration:
+      state: published
